@@ -1,3 +1,4 @@
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 import { __prod__ } from "./constants";
 
@@ -8,7 +9,10 @@ declare global {
   var prisma: PrismaClient | undefined;
 }
 
-export const dbClient = global.prisma || new PrismaClient();
+const createClient = () =>
+  new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
+
+export const dbClient = global.prisma || createClient();
 
 if (!__prod__) {
   global.prisma = dbClient;
