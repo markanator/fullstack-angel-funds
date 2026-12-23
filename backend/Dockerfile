@@ -3,7 +3,7 @@ FROM node:26-alpine AS base
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
 RUN apk add --no-cache libc6-compat
 # Keep in step with "packageManager" in package.json
-RUN npm install -g pnpm@12.26.0
+RUN npm install -g pnpm@12.30.1
 
 FROM base AS deps
 WORKDIR /app
